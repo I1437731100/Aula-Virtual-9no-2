@@ -7,7 +7,7 @@
 <meta name="description" content="Aula virtual del 9no grado: orientaciones, recursos educativos y noticias generales.">
 <meta name="theme-color" content="#F5F0E6">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;circle cx='32' cy='32' r='29' fill='%23F5F0E6' stroke='%239E2B25' stroke-width='4'/&gt;&lt;text x='32' y='42' font-size='22' font-family='Georgia' text-anchor='middle' fill='%239E2B25' font-weight='bold'&gt;9·2&lt;/text&gt;&lt;/svg&gt;">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -1705,44 +1705,6 @@ button.cday:hover{border-color:var(--txt2);transform:translateY(-1px)}
 
   
 <div id="toasts" aria-live="polite"></div><div class="modal" id="modalFotoVer" hidden="" role="dialog" aria-modal="true"><div class="foto-zoom-caja"><img id="fotoZoomImg" src="" alt=""><div class="foto-zoom-info"><b id="fotoZoomTitulo"></b><small id="fotoZoomAutor"></small></div><button class="foto-zoom-cerrar" id="fotoZoomCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div></div></div>
-<script>
-(function(){
-  "use strict";
-  var button=document.getElementById("btnMenu");
-  var panel=document.getElementById("panelMenu");
-  function closeMenu(){
-    if(!button||!panel)return;
-    panel.classList.remove("open");
-    button.setAttribute("aria-expanded","false");
-    panel.setAttribute("aria-hidden","true");
-  }
-  if(button&&panel){
-    button.addEventListener("click",function(event){
-      event.stopPropagation();
-      var open=!panel.classList.contains("open");
-      panel.classList.toggle("open",open);
-      button.setAttribute("aria-expanded",String(open));
-      panel.setAttribute("aria-hidden",String(!open));
-    });
-    panel.addEventListener("click",function(event){
-      if(event.target.closest("a"))closeMenu();
-    });
-    document.addEventListener("click",function(event){
-      if(panel.classList.contains("open")&&!panel.contains(event.target)&&!button.contains(event.target))closeMenu();
-    });
-    document.addEventListener("keydown",function(event){
-      if(event.key==="Escape"&&panel.classList.contains("open")){closeMenu();button.focus();}
-    });
-  }
-  var share=document.getElementById("btnShare");
-  if(share){
-    share.addEventListener("click",function(){
-      var payload={title:"Aula 9no 2 — Secundaria Básica «Gil Augusto González»",text:"Portada pública del aula virtual: orientaciones, recursos educativos y noticias generales."};
-      if(navigator.share){navigator.share(payload).catch(function(){});}
-      else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload.text+" "+location.href).catch(function(){});}
-    });
-  }
-})();
-</script>
+<script src="./app.js" defer></script>
 </body>
 </html>
