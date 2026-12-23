@@ -1,0 +1,66 @@
+name: Privacy guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: privacy-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan-public-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Scan public assets for privacy and browser-security regressions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          js = Path("app.js").read_text(encoding="utf-8")
+          failures = []
+
+          checks = [
+              ("phone-like personal data", re.compile(r"\b(?:\+53\s*)?5\d{3}[\s-]?\d{4}\b", re.I), html + "\n" + js),
+              ("student-photo identifiers", re.compile(r"foto-[0-9a-f-]{36}\.(?:jpg|jpeg|png|webp)", re.I), html + "\n" + js),
+              ("private module IDs", re.compile(r'id=["\'](?:asistencia|componentes|convivencia|semana|destacamento)["\']', re.I), html),
+              ("browser storage or device tracking", re.compile(r"\b(?:localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon|WebSocket|XMLHttpRequest)\b|deviceId", re.I), html + "\n" + js),
+              ("unapproved network calls in public JS", re.compile(r"\bfetch\s*\(", re.I), js),
+              ("dangerous DOM/code execution sinks", re.compile(r"\.innerHTML\s*=|\beval\s*\(|new\s+Function\s*\(", re.I), js),
+              ("embedded secret patterns", re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|Bearer\s+[A-Za-z0-9._-]{24,})"), html + "\n" + js),
+              ("remote image sources", re.compile(r"<img\b[^>]*\bsrc\s*=\s*['\"]https?://", re.I), html),
+          ]
+
+          for label, pattern, source in checks:
+              if pattern.search(source):
+                  failures.append(label)
+
+          if re.search(r"<script(?![^>]*\bsrc\s*=)[^>]*>", html, re.I):
+              failures.append("inline script block")
+          if not re.search(r"script-src\s+['\"]self['\"](?:;|\s)", html, re.I):
+              failures.append("CSP must restrict scripts to same origin")
+          if "Content-Security-Policy" not in html:
+              failures.append("missing Content-Security-Policy meta policy")
+
+          if failures:
+              print("Privacy guard failed:")
+              for item in failures:
+                  print(" - " + item)
+              sys.exit(1)
+
+          print("Privacy guard passed: no configured regression patterns detected.")
+          PY
