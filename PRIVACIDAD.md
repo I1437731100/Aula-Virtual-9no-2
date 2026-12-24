@@ -48,3 +48,17 @@ El 23 de diciembre de 2026 se retiraron de la versión actual de la portada los 
 La retirada de archivos de la rama actual no elimina automáticamente los commits históricos ni los objetos que GitHub conserve. La visibilidad y la limpieza del historial de repositorios relacionados deben revisarse por separado desde la administración de GitHub.
 
 **Regla de publicación:** ante la duda, mantener el dato fuera de la web pública.
+
+
+## Preparación de la versión demostrativa pública
+
+En la revisión del 23 de diciembre de 2026 se identificaron indicadores agregados del grupo en la portada pública (matrícula, asistencia acumulada, incidencias y logros), además del nombre concreto del centro y la identificación del grupo. Aunque no eran listados nominales, no son necesarios para demostrar el valor educativo del proyecto y pueden revelar información contextual del alumnado. La rama de preparación pública los retira y sustituye la identificación del centro y grupo por datos genéricos de demostración. También elimina fechas de publicación obsoletas y el indicador de sincronización que no aporta información al visitante.
+
+La revisión estática del JavaScript externo encontró únicamente comportamiento de menú y función de compartir; no encontró uso de almacenamiento del navegador, cookies, llamadas de red, ejecución dinámica de código ni manipulación de HTML mediante innerHTML. La portada no contiene bloques de script inline. Estos resultados son comprobaciones estáticas del código revisado, no una prueba de penetración ni una certificación del sitio desplegado.
+
+## Limitaciones que permanecen
+
+- Los commits históricos del repositorio público pueden conservar versiones anteriores del contenido. Los cambios en la rama actual no purgan el historial.
+- Deben verificarse los encabezados HTTP reales del alojamiento (CSP, HSTS, X-Content-Type-Options, Referrer-Policy y Permissions-Policy).
+- Debe comprobarse la página desplegada en móvil y escritorio y revisar los enlaces externos antes de declararla lista.
+- No se deben incorporar datos reales del alumnado ni del personal en futuras actualizaciones de la versión demostrativa.
