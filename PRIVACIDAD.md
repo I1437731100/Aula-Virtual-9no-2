@@ -62,3 +62,8 @@ La revisión estática del JavaScript externo encontró únicamente comportamien
 - Deben verificarse los encabezados HTTP reales del alojamiento (CSP, HSTS, X-Content-Type-Options, Referrer-Policy y Permissions-Policy).
 - Debe comprobarse la página desplegada en móvil y escritorio y revisar los enlaces externos antes de declararla lista.
 - No se deben incorporar datos reales del alumnado ni del personal en futuras actualizaciones de la versión demostrativa.
+
+
+## Hallazgo confirmado en el historial público
+
+La revisión histórica realizada el 23 de diciembre de 2026 confirmó que versiones anteriores publicadas contenían datos compatibles con identificación de estudiantes, números de contacto, referencias a fotografías y registros académicos. La versión actual de main se ha anonimizado y no contiene los indicadores agregados retirados, pero el historial Git permanece público. Esta condición requiere una medida administrativa de contención y limpieza histórica antes de declarar el proyecto apto para promoción pública.
