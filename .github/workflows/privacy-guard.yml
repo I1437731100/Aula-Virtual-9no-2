@@ -45,6 +45,11 @@ jobs:
               ("remote image sources", re.compile(r"<img\b[^>]*\bsrc\s*=\s*['\"]https?://", re.I), html),
           ]
 
+              ("public demo must not expose classroom KPI block", re.compile(r"kpisPub|pm-datos", re.I), html),
+              ("public demo must not expose classroom-specific identifiers", re.compile(r"Gil Augusto González|9no\s*2|9·2", re.I), html),
+              ("public demo must not publish aggregate student metrics", re.compile(r"Matrícula|Asistencia acumulada|Incidencias registradas|Logros otorgados|data-v=", re.I), html),
+              ("public demo must not embed inline scripts", re.compile(r"<script(?![^>]*src=)[^>]*>", re.I), html),
+
           for label, pattern, source in checks:
               if pattern.search(source):
                   failures.append(label)
